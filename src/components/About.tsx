@@ -1,106 +1,64 @@
 "use client";
 
-import { useRef } from "react";
+import Image from "next/image";
 import { shared } from "@/content";
-import { gsap, useGSAP } from "@/lib/gsap";
 import { useContent } from "./LangProvider";
-import { Reveal } from "./Reveal";
+import { Bullet } from "./Bullet";
+import { SectionHead } from "./SectionHead";
 
 export function About() {
-  const photoRef = useRef<HTMLDivElement>(null);
   const c = useContent();
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          photoRef.current,
-          { clipPath: "inset(100% 0 0 0)" },
-          {
-            clipPath: "inset(0% 0 0 0)",
-            duration: 1.4,
-            ease: "power4.inOut",
-            scrollTrigger: { trigger: photoRef.current, start: "top 80%", once: true },
-          },
-        );
-        gsap.to(photoRef.current!.querySelector("img"), {
-          yPercent: 8,
-          ease: "none",
-          scrollTrigger: { trigger: photoRef.current, start: "top bottom", end: "bottom top", scrub: true },
-        });
-      });
-    },
-    { scope: photoRef },
-  );
-
   return (
-    <Reveal
-      as="section"
-      id="about"
-      data-scene="about"
-      className="relative px-5 py-24 sm:px-8 md:py-40"
-    >
-      <div className="mx-auto grid max-w-[88rem] gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
-          <span className="big-num block" aria-hidden>
-            01
-          </span>
-          <h2 data-reveal className="label mt-4">
-            {c.sections.about}
-          </h2>
-        </div>
+    <section id="about" data-tone="paper" className="relative z-[2] bg-paper px-[var(--pad)] pb-[clamp(6rem,11vw,10rem)]">
+      <div className="mx-auto max-w-[90rem]">
+        <SectionHead title={c.sections.about} meta={c.role} />
 
-        <div className="md:col-span-4">
-          <figure className="relative ml-auto w-[64%] max-w-[16rem] md:ml-0 md:w-full md:max-w-[19rem]">
-            <div className="relative">
-              {/* Marco desplazado detrás del retrato, como una lámina montada. */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-sm border border-accent/50 md:translate-x-4 md:translate-y-4"
+        {/* Portrait left, held in view while the text beside it scrolls; one reading column right. */}
+        <div className="grid gap-x-10 gap-y-10 md:grid-cols-12">
+          <figure className="flex items-end gap-5 md:sticky md:top-28 md:col-span-3 md:block md:self-start">
+            <div className="photo aspect-[4/5] w-[7.5rem] shrink-0 overflow-hidden rounded-[1rem] bg-paper-2 md:w-full md:max-w-[15rem] md:rounded-[1.25rem]">
+              <Image
+                src={shared.photo.src}
+                alt={c.portraitAlt}
+                width={600}
+                height={750}
+                sizes="(min-width: 768px) 15rem, 7.5rem"
+                style={{ objectPosition: "50% 18%" }}
               />
-              <div className="relative w-full overflow-hidden rounded-sm">
-                <div ref={photoRef} className="photo aspect-[4/5] w-full" style={{ clipPath: "inset(0 0 0 0)" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={shared.photo.src}
-                    alt={shared.name}
-                    decoding="async"
-                    style={{ transform: "scale(1.1)", objectPosition: "50% 18%" }}
-                  />
-                </div>
-              </div>
             </div>
-            <figcaption className="label mt-5 flex items-baseline justify-between gap-3 text-faint md:mt-6">
-              <span>{shared.location}</span>
-              <span>{shared.year}</span>
+            <figcaption className="ticks min-w-0 flex-1 border-b border-hair-light pb-3 md:mt-4 md:w-full md:max-w-[15rem]">
+              <span className="font-semibold text-ink">{shared.name}</span>
             </figcaption>
           </figure>
-        </div>
 
-        <div className="md:col-span-4">
-          <p
-            data-split
-            className="display text-[1.75rem] font-medium leading-[1.15] tracking-tight md:text-[2.1rem]"
-          >
-            {c.heroLine}
-          </p>
-          <div className="mt-8 space-y-5 text-[1.0625rem] leading-[1.65] text-muted">
-            {c.intro.map((p) => (
-              <p key={p} data-reveal>
-                {p}
-              </p>
-            ))}
+          {/* A short lead over the whole text area; on wide screens the two paragraphs and the
+              "Currently" items each spread across it, so the section reads full width. */}
+          <div className="md:col-span-9 lg:col-start-4">
+            <p className="max-w-[26ch] text-balance text-[clamp(1.75rem,3.2vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink">
+              {c.aboutLead}
+            </p>
+
+            <div className="mt-[clamp(2rem,4vw,3.25rem)] grid max-w-[62ch] gap-5 leading-[1.65] text-ink-muted lg:max-w-none lg:grid-cols-2 lg:gap-x-10">
+              {c.intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+
+            <div className="mt-[clamp(2.5rem,5vw,3.5rem)] max-w-[62ch] border-t border-hair-light pt-6 lg:max-w-none">
+              <h3 className="font-semibold text-ink">{c.sections.now}</h3>
+              <ul className="mt-4 grid gap-3 leading-snug text-ink lg:grid-cols-3 lg:gap-x-10">
+                {c.now.map((n) => (
+                  <li key={n} className="flex gap-3">
+                    <Bullet className="mt-[0.5em]" />
+                    <span>{n}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p data-reveal className="mt-10 border-t border-rule pt-5 text-[0.9375rem] leading-relaxed text-muted">
-            <span className="label block">{c.aside.label}</span>
-            <a href={c.aside.href} target="_blank" rel="noreferrer" className="link mt-1.5 inline-block font-medium text-fg">
-              {c.aside.name}
-            </a>{" "}
-            <span>{c.aside.text}</span>
-          </p>
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }

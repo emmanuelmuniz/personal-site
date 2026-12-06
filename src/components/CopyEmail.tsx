@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = { email: string; labels: { idle: string; done: string } };
 
-/** Email grande con copiado al portapapeles y feedback breve. */
+/** Email link with copy to clipboard and short feedback. */
 export function CopyEmail({ email, labels }: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -22,24 +22,16 @@ export function CopyEmail({ email, labels }: Props) {
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Sin clipboard: el mailto sigue funcionando.
+      // No clipboard access: the mailto link still works.
     }
   }
 
   return (
-    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-      <a
-        href={`mailto:${email}`}
-        className="display link break-all text-[clamp(1.25rem,3.2vw,2.5rem)] font-medium tracking-tight"
-      >
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href={`mailto:${email}`} className="link break-all text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-[-0.01em]">
         {email}
       </a>
-      <button
-        type="button"
-        onClick={copy}
-        aria-live="polite"
-        className="label cursor-pointer rounded-full border border-rule px-3 py-1.5 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
+      <button type="button" onClick={copy} aria-live="polite" className="pill cursor-pointer bg-white text-navy hover:bg-accent-soft">
         {copied ? labels.done : labels.idle}
       </button>
     </div>

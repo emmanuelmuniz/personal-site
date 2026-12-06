@@ -1,157 +1,224 @@
 @import "tailwindcss";
 
-/* ---------- Tokens: tema claro (hueso + azul eléctrico) ---------- */
+/* ---------- Tokens ----------
+   The colours of the cube: a cool studio white opens the page, paper carries the content, and the
+   cobalt of the cube closes it. Navy is the darkest cube face and the colour of the type. */
 :root {
-  --bg: #f2eee6;
-  --bg-2: #e8e3d8;
-  --fg: #141414;
-  --muted: #5e5952;
-  --faint: #9a9488;
-  --rule: rgba(20, 20, 20, 0.14);
-  --accent: #1d3fff;
-  --accent-fg: #f2eee6;
-  --selection: rgba(29, 63, 255, 0.18);
-}
+  --accent: #2f50ff;
+  --accent-soft: #dfe5ff;
+  --navy: #070c3a;
+  --studio: #e8ebf5;
+  --paper: #f1f2f8;
+  --paper-2: #e3e6f1;
+  --ink: #0b1030;
+  --ink-muted: #565c78;
+  --hair-light: rgba(11, 16, 48, 0.14);
 
-/* ---------- Tema oscuro (grafito + ámbar) ---------- */
-:root[data-theme="dark"] {
-  --bg: #131416;
-  --bg-2: #1a1b1e;
-  --fg: #ebe5d9;
-  --muted: #a59e91;
-  --faint: #6b665c;
-  --rule: rgba(235, 229, 217, 0.14);
-  --accent: #f2a93b;
-  --accent-fg: #131416;
-  --selection: rgba(242, 169, 59, 0.25);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #131416;
-    --bg-2: #1a1b1e;
-    --fg: #ebe5d9;
-    --muted: #a59e91;
-    --faint: #6b665c;
-    --rule: rgba(235, 229, 217, 0.14);
-    --accent: #f2a93b;
-    --accent-fg: #131416;
-    --selection: rgba(242, 169, 59, 0.25);
-  }
-}
-
-/* Pilas tipográficas (fuera de @theme inline para usarlas en CSS plano) */
-:root {
-  --stack-display: var(--font-bricolage), system-ui, sans-serif;
-  --stack-text: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --stack-display: var(--font-display), system-ui, sans-serif;
+  --stack-text: var(--font-text), system-ui, sans-serif;
+  --stack-mono: var(--font-mono), ui-monospace, monospace;
+  --pad: clamp(1.25rem, 3.2vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-bg-2: var(--bg-2);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-navy: var(--navy);
+  --color-studio: var(--studio);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hair-light: var(--hair-light);
   --font-display: var(--stack-display);
   --font-text: var(--stack-text);
+  --font-mono: var(--stack-mono);
 }
 
 /* ---------- Base ---------- */
 html {
-  color-scheme: light dark;
-}
-html[data-theme="light"] {
   color-scheme: light;
-}
-html[data-theme="dark"] {
-  color-scheme: dark;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--accent) var(--paper);
+  background: var(--paper);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--stack-text);
-  font-feature-settings: "kern", "liga", "onum";
-  text-rendering: optimizeLegibility;
+  font-size: 1.0625rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-}
-
-/* La transición de colores solo existe mientras se usa el toggle,
-   así la carga inicial no hace flash entre temas. */
-html.theme-switching body,
-html.theme-switching .photo,
-html.theme-switching header {
-  transition: background-color 400ms ease, color 400ms ease;
+  caret-color: var(--accent);
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--selection);
+  background: var(--accent);
+  color: #fff;
 }
 
-/* Elementos que GSAP revela: ocultos solo si hay JS (la clase la pone el script de tema) */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 html.js [data-reveal] {
   opacity: 0;
 }
 
-.display {
-  font-family: var(--stack-display);
-  letter-spacing: -0.02em;
-  font-feature-settings: "ss01", "kern";
+@layer components {
+  /* Display: Funnel Display, heavy and tight. Its round, wide forms match the bevelled cube. */
+  .display {
+    font-family: var(--stack-display);
+    font-weight: 760;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  /* Metadata: years, stacks, statuses, short labels. Never body copy. */
+  .meta {
+    font-family: var(--stack-mono);
+    font-size: 0.75rem;
+    font-weight: 450;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
-.label {
-  font-family: var(--stack-display);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
+/* ---------- Top bar tones: set by the section under the bar ---------- */
+.bar {
+  --bar-fg: #fff;
+  --bar-pill: rgba(255, 255, 255, 0.16);
+  --bar-pill-hover: rgba(255, 255, 255, 0.26);
+  --bar-cta: #fff;
+  --bar-cta-fg: var(--navy);
+}
+.bar[data-tone="paper"],
+.bar[data-tone="studio"] {
+  --bar-fg: var(--ink);
+  --bar-pill: rgba(18, 16, 36, 0.07);
+  --bar-pill-hover: rgba(18, 16, 36, 0.13);
+  --bar-cta: var(--ink);
+  --bar-cta-fg: #fff;
+}
+.bar {
+  transition:
+    color 400ms var(--ease-out),
+    background-color 400ms var(--ease-out);
+}
+/* Over paper the content scrolls under the bar, so the bar takes a frosted paper ground. Over the
+   studio hero nothing scrolls under it yet, so it stays clear. */
+.bar[data-tone="paper"] {
+  background: rgba(242, 241, 246, 0.84);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
 }
 
-.link {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: var(--faint);
-  transition: text-decoration-color 160ms ease, color 160ms ease;
-}
-.link:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-}
 
-/* Número de sección gigante, casi fantasma */
-.big-num {
-  font-family: var(--stack-display);
-  font-weight: 600;
-  font-size: clamp(5rem, 16vw, 13rem);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: color-mix(in oklab, var(--fg) 7%, transparent);
-  user-select: none;
-}
-
-/* Foto: color natural, recortada, con un leve contraste */
-.photo {
+/* Hairline row with end ticks. */
+.ticks {
   position: relative;
-  overflow: hidden;
-  background: var(--rule);
 }
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 1px;
+  height: 9px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.ticks::before {
+  left: 0;
+}
+.ticks::after {
+  right: 0;
+}
+
+
+/* Hero intro: lines rise out of their masks. CSS, so it never waits on script. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 150%, 0);
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 1.4s var(--ease-out) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+.fade-up {
+  animation: fade-up 1.1s var(--ease-out) both;
+}
+
+/* Hero light: a studio sweep. White where the cube sits, the cube's shadow on the floor, and a
+   faint cool falloff toward the corners. */
+.hero-light {
+  background:
+    radial-gradient(38% 52% at 74% 46%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(30% 10% at 74% 80%, rgba(7, 12, 58, 0.18), rgba(7, 12, 58, 0) 70%),
+    radial-gradient(90% 80% at 0% 100%, rgba(7, 12, 58, 0.08), rgba(7, 12, 58, 0) 65%);
+}
+@media (max-width: 899px) {
+  .hero-light {
+    background:
+      radial-gradient(calc(var(--cube-s, 240px) * 1.05) calc(var(--cube-s, 240px) * 0.9) at var(--cube-x, 80%) var(--cube-y, 30%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(calc(var(--cube-s, 240px) * 0.6) calc(var(--cube-s, 240px) * 0.07) at var(--cube-x, 80%) var(--cube-floor, 50%), rgba(7, 12, 58, 0.16), rgba(7, 12, 58, 0) 70%),
+      radial-gradient(110% 60% at 0% 100%, rgba(7, 12, 58, 0.08), rgba(7, 12, 58, 0) 65%);
+  }
+}
+
 .photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.03) saturate(0.95);
 }
 
-/* Scroll suave para anclas, salvo reduced motion */
-html {
-  scroll-behavior: smooth;
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -159,35 +226,8 @@ html {
   html.js [data-reveal] {
     opacity: 1;
   }
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.7rem 1.25rem;
-  font-family: var(--stack-display);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-  transition:
-    border-color 200ms ease,
-    background-color 200ms ease,
-    color 200ms ease,
-    transform 200ms ease;
-}
-.btn:hover {
-  border-color: var(--fg);
-}
-.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-fg);
-}
-.btn-primary:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+  .rise,
+  .fade-up {
+    animation: none;
+  }
 }

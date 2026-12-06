@@ -1,80 +1,79 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { shared } from "@/content";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useContent } from "./LangProvider";
+import { CubeLayer } from "./scene/CubeLayer";
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
   const c = useContent();
+  const last = shared.nameLines.length - 1;
+  const ref = useRef<HTMLElement>(null);
 
+  // As the paper surface rises, the hero copy lifts away so it never sits on the paper.
   useGSAP(
     () => {
       const root = ref.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-        const split = SplitText.create("[data-hero-name]", { type: "lines", mask: "lines" });
-        tl.from(split.lines, { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.15)
-          .fromTo(
-            "[data-hero-fade]",
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 1, stagger: 0.1 },
-            0.7,
-          )
-          .fromTo("[data-hero-rule]", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power3.inOut" }, 0.5);
-        return tl;
-      });
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set("[data-hero-fade]", { opacity: 1 });
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.to(root.querySelector("[data-hero-copy]"), {
+          opacity: 0,
+          y: -60,
+          ease: "none",
+          scrollTrigger: { trigger: root, start: "top top", end: "45% top", scrub: true },
+        });
       });
     },
     { scope: ref },
   );
 
   return (
-    <section
-      ref={ref}
-      id="top"
-      data-scene="hero"
-      className="relative flex min-h-dvh flex-col justify-end px-5 pb-10 pt-28 sm:px-8 md:pb-14"
-    >
-      <div className="mx-auto w-full max-w-[88rem]">
-        <p data-hero-fade className="label mb-6 opacity-0">
-          {c.role} · {shared.location}
-        </p>
-        <h1
-          data-hero-name
-          className="display text-[clamp(3.25rem,12.5vw,11.5rem)] font-semibold leading-[0.88] tracking-[-0.035em]"
-          style={{ fontVariationSettings: '"wdth" 92' }}
-        >
-          Emmanuel
-          <br />
-          Muñiz Adaro
-        </h1>
-
-        <div data-hero-rule className="my-8 h-px w-full origin-left bg-rule md:my-10" />
-
-        <div className="grid gap-8 md:grid-cols-12 md:items-end">
-          <p
-            data-hero-fade
-            className="text-[1.35rem] leading-[1.3] opacity-0 md:col-span-7 md:text-[1.75rem]"
-          >
-            {c.heroLine}{" "}
-            <span className="text-muted">{c.tagline}</span>
-          </p>
-          <ol data-hero-fade className="label flex flex-wrap gap-x-8 gap-y-4 opacity-0 md:col-span-5 md:justify-end">
-            {c.nav.map((n, i) => (
-              <li key={n.href}>
-                <a href={n.href} className="group flex flex-col gap-1 transition-colors hover:text-accent">
-                  <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{n.label}</span>
-                </a>
-              </li>
+    <section ref={ref} id="top" data-tone="studio" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-studio text-navy">
+      {/* Light: a studio sweep, brightest where the cube sits. */}
+      <div aria-hidden className="hero-light pointer-events-none absolute inset-0" />
+      <CubeLayer />
+      <div
+        data-hero-copy
+        className="pointer-events-none relative z-[2] mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-[var(--pad)] pb-[clamp(1.75rem,3.5vw,3rem)] pt-[5.25rem] min-[900px]:pt-[7rem]"
+      >
+        {/* Narrow screens: name across the top, the cube on a stage in the middle, role and line
+            below, so the screen is composed top to bottom. Wide: name and role left, cube right. */}
+        <div className="flex flex-1 flex-col min-[900px]:my-auto min-[900px]:max-w-[50%] min-[900px]:flex-none">
+          <h1 className="display text-[clamp(3.5rem,17vw,6.5rem)] min-[900px]:text-[clamp(3.5rem,8.4vw,8.25rem)]" aria-label={shared.name}>
+            {shared.nameLines.map((line, i) => (
+              <span key={line} aria-hidden className="-mt-[0.16em] block overflow-y-clip pb-[0.04em] pt-[0.16em]">
+                <span className={`rise block ${i === last ? "text-accent" : ""}`} style={{ animationDelay: `${120 + i * 110}ms` }}>
+                  {line}
+                </span>
+              </span>
             ))}
-          </ol>
+          </h1>
+          <div data-hero-stage aria-hidden className="min-h-[9rem] flex-1 min-[900px]:hidden" />
+          {/* Same grammar as every section head: title over a ticked hairline. */}
+          <div
+            data-hero-role
+            className="fade-up ticks mt-[clamp(1rem,2vw,1.5rem)] border-b border-navy/20 pb-3 text-navy"
+            style={{ animationDelay: "550ms" }}
+          >
+            <p className="display text-[clamp(1.5rem,2.3vw,2.25rem)] font-medium tracking-[-0.02em]">{c.role}</p>
+          </div>
+          <p
+            className="fade-up mt-[clamp(1.75rem,2.6vw,2.5rem)] max-w-[44ch] text-[clamp(1.125rem,1.5vw,1.375rem)] font-medium leading-[1.4] text-navy/85"
+            style={{ animationDelay: "700ms" }}
+          >
+            {c.heroLine}
+          </p>
+        </div>
+
+        <div className="mt-5 hidden justify-end sm:flex min-[900px]:mt-0">
+          <a
+            href="#work"
+            className="fade-up meta pointer-events-auto inline-flex items-center gap-2 text-navy/70 transition-colors hover:text-navy"
+            style={{ animationDelay: "850ms" }}
+          >
+            {c.menu.featured} <span aria-hidden>↓</span>
+          </a>
         </div>
       </div>
     </section>

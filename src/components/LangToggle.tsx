@@ -2,21 +2,26 @@
 
 import { useContent } from "./LangProvider";
 
-/** Pasa al otro idioma. Son dos layouts raíz (`/` y `/es`): el cambio es una carga completa, a propósito. */
-export function LangToggle() {
+/** EN / ES switch. Two root layouts (`/` and `/es`): switching is a full page load on purpose. */
+export function LangToggle({ className = "" }: { className?: string }) {
   const { lang, otherLang } = useContent();
+  const langs = ["en", "es"] as const;
   return (
-    <a
-      href={otherLang.href}
-      hrefLang={otherLang.lang}
-      aria-label={otherLang.aria}
-      className="label flex cursor-pointer items-center gap-1.5 rounded-full border border-rule px-3 py-1.5 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      <span className="text-faint">{lang.toUpperCase()}</span>
-      <span aria-hidden className="text-faint">
-        /
-      </span>
-      <span>{otherLang.label}</span>
-    </a>
+    <div className={`meta flex items-center gap-1 ${className}`}>
+      {langs.map((l, i) => (
+        <span key={l} className="flex items-center gap-1">
+          {i > 0 ? <span aria-hidden className="opacity-40">/</span> : null}
+          {l === lang ? (
+            <span aria-current="true" className="px-1 py-2 font-semibold">
+              {l.toUpperCase()}
+            </span>
+          ) : (
+            <a href={otherLang.href} hrefLang={otherLang.lang} aria-label={otherLang.aria} className="px-1 py-2 opacity-60 transition-opacity hover:opacity-100">
+              {l.toUpperCase()}
+            </a>
+          )}
+        </span>
+      ))}
+    </div>
   );
 }

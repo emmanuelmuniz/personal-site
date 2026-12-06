@@ -1,36 +1,58 @@
-import { llmCosts, shared } from "./shared";
+import { images, shared } from "./shared";
 import type { Content } from "./types";
 
 export const en: Content = {
   lang: "en",
-  otherLang: { lang: "es", label: "ES", href: "/es", aria: "Cambiar a español" },
+  otherLang: { lang: "es", label: "ES", href: "/es", aria: "Ver en español" },
   meta: {
-    title: `${shared.name} · Full Stack Developer`,
+    title: `${shared.name} · Product Engineer`,
     description:
-      "Full Stack Developer in Mendoza, Argentina. Six years of software development; language models integrated into production systems.",
+      "Product Engineer. I build complete products, from the first idea to production, with language models inside them.",
     ogLocale: "en_US",
   },
-  role: "Full Stack Developer",
-  heroLine: "I integrate language models into production systems.",
-  tagline:
-    "Six years of software development: Java and Node.js backends, React and Next.js interfaces, AWS and GCP infrastructure. Over the last two, LLMs applied to products in use: voice agents, document classification and model evaluation.",
-  intro: [
-    "Degree in Computer Science and Software Development from Universidad del Aconcagua. I have worked at consultancies, a telecommunications company, a product company and on independent projects, with teams of varying size and technical maturity. That path covers the full life cycle of a system: API design, data modelling, interface, deployment and operations.",
-    "My current focus is the integration of language models into production software: agent orchestration, classification and extraction pipelines, and systematic model evaluation. I hold these components to the same standards as any other: they must be measurable, secure and maintainable.",
-  ],
+  role: "Product Engineer",
+  heroLine: "I turn ideas into software products that work in production, with AI where it actually helps.",
   nav: [
+    { href: "#work", label: "Work" },
     { href: "#about", label: "About" },
     { href: "#experience", label: "Experience" },
     { href: "#contact", label: "Contact" },
   ],
-  sections: { about: "About", experience: "Experience", education: "Education", contact: "Contact" },
-  aside: {
-    label: "Open-source tool",
-    name: llmCosts.name,
-    text: "Calculates what a prompt costs per call, per day and per month across models. Runs in the browser, no keys.",
-    href: llmCosts.url,
+  menu: { open: "Menu", close: "Close", getInTouch: "Get in touch", pages: "Pages", featured: "Selected work", elsewhere: "Elsewhere" },
+  sections: {
+    work: "Work",
+    experience: "Experience",
+    about: "About",
+    contact: "Contact",
+    education: "Education",
+    now: "Currently",
   },
-  experienceIntro: "Consultancy, telecommunications, product and independent projects. Six years, most recent first.",
+  projects: [
+    {
+      name: "emuniz.com",
+      url: "https://emuniz.com",
+      year: "2026",
+      kind: "Services site",
+      summary:
+        "My services site for businesses: custom software, automation and AI. I designed and built it end to end, with a 3D hero and three example sites that open with a zoom from their card.",
+      stack: ["Next.js", "Three.js", "GSAP", "Vercel"],
+      status: "Live",
+      image: { ...images.emuniz, alt: "emuniz.com home page: software, automation and AI for businesses" },
+    },
+    {
+      name: "LLM Costs",
+      url: "https://llm-costs-app.vercel.app",
+      repo: "https://github.com/emmanuelmuniz/llm-costs",
+      year: "2026",
+      kind: "Open-source tool",
+      summary:
+        "Calculates what a prompt costs per call, per day and per month across models and providers. Runs in the browser, with no keys.",
+      stack: ["React", "TypeScript", "Vite", "Tailwind"],
+      status: "Live",
+      image: { ...images.llmCosts, alt: "LLM Costs: prompt settings on the left, cost per model on the right" },
+    },
+  ],
+  projectLabels: { year: "Year", kind: "Type", stack: "Stack", status: "Status", visit: "Visit site", source: "Source" },
   experience: [
     {
       company: "micro1",
@@ -56,10 +78,11 @@ export const en: Content = {
       start: "2025",
       end: "2026",
       mode: "Remote",
-      summary: "Product team. Backend services in Java and Spring Boot; internal tools in Next.js.",
+      summary: "Product team. I worked across the platform, from the backend services to the internal tools, the data model and the deployments.",
       highlights: [
-        "Gemini in production: conversational assistants, automatic document classification and instruction generation for tax forms, on Java services with Spring Boot.",
-        "Internal tools in Next.js and React, with MySQL and AWS deployments.",
+        "Backend services in Java and Spring Boot, and internal tools in Next.js and React.",
+        "MySQL data model and deployments on AWS.",
+        "Gemini inside the product: chat assistants, document classification and instructions for tax forms.",
       ],
       stack: ["Java", "Spring Boot", "Next.js", "MySQL", "AWS"],
     },
@@ -91,8 +114,8 @@ export const en: Content = {
       start: "2021",
       end: "2023",
       mode: "Remote",
-      summary: "Microservice-based APIs in Java, non-relational databases, unit testing with JUnit and Mockito, and Google Cloud services.",
-      stack: ["Java", "Microservices", "GCP", "JUnit"],
+      summary: "Backend development in client project teams: Java APIs organised as microservices, integrated with Google Cloud for messaging between services and scheduled jobs.",
+      stack: ["Java", "Microservices", "Google Cloud"],
     },
     {
       company: "Fixxin Consultoría & Soluciones",
@@ -104,25 +127,32 @@ export const en: Content = {
       stack: ["Ionic", "Angular", "MySQL", "PostgreSQL"],
     },
   ],
-  present: "present",
+  present: "now",
+  aboutLead:
+    "Product engineering end to end: from deciding what to build to running it in production.",
+  intro: [
+    "Degree in Computer Science and Software Development from Universidad del Aconcagua. I have worked at consultancies, a telecommunications company, a product company and on independent projects, with teams of varying size and technical maturity. That path covers the full life cycle of a system: API design, data modelling, interface, deployment and operations.",
+    "My current focus is the integration of language models into production software: agent orchestration, classification and extraction pipelines, and systematic model evaluation. I hold these components to the same standards as any other: they must be measurable, secure and maintainable.",
+  ],
   education: {
     institution: "Universidad del Aconcagua",
     degree: "Licenciatura (five-year degree) in Computer Science and Software Development",
-    location: "Mendoza, Argentina",
     start: "2019",
     end: "2024",
   },
-  now: {
-    title: "Currently",
-    items: [
-      "AI model evaluation and training, as a contractor.",
-      "Designing systems with LLMs in production: agents, evaluation and cost control.",
-      "Open to roles in product teams.",
-    ],
+  now: [
+    "AI model evaluation and training, as a contractor.",
+    "Designing systems with LLMs in production: agents, evaluation and cost control.",
+    "Open to roles in product teams.",
+  ],
+  contact: {
+    headline: "Let's talk",
+    text: "For a role on a product team, a project or anything else, write to me or find me on LinkedIn.",
+    services: "Need software for your business? Services and how I work are on",
+    servicesLink: "emuniz.com",
+    backToTop: "Back to top",
   },
-  contactHeadline: "Let's talk.",
-  copy: { idle: "Copy", done: "Copied ✓" },
-  theme: { label: "Theme", dark: "Dark", light: "Light", toLight: "Switch to light theme", toDark: "Switch to dark theme" },
-  localTimeAria: "Local time",
-  timeLocale: "en-GB",
+  copy: { idle: "Copy", done: "Copied" },
+  details: { open: "Show details", close: "Hide details" },
+  portraitAlt: "Portrait of Emmanuel Muñiz",
 };

@@ -1,24 +1,24 @@
 import { getContent, type Lang } from "@/content";
 import { About } from "./About";
 import { Contact } from "./Contact";
-import { Footer } from "./Footer";
+import { Experience } from "./Experience";
 import { Hero } from "./Hero";
 import { LangProvider } from "./LangProvider";
-import { Timeline } from "./Timeline";
 import { TopBar } from "./TopBar";
+import { Work } from "./Work";
 
-/** La página completa en un idioma. `/` la renderiza en inglés y `/es` en español. */
+/** The whole page in one language. `/` renders it in English and `/es` in Spanish. */
 export function Site({ lang }: { lang: Lang }) {
   return (
     <LangProvider content={getContent(lang)}>
       <TopBar />
-      <main className="relative">
+      <main>
         <Hero />
+        <Work />
         <About />
-        <Timeline />
+        <Experience />
         <Contact />
       </main>
-      <Footer />
     </LangProvider>
   );
 }

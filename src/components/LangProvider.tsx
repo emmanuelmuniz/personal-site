@@ -5,13 +5,13 @@ import type { Content } from "@/content";
 
 const Ctx = createContext<Content | null>(null);
 
-/** Entrega el texto del idioma activo a todos los componentes. El `lang` del documento lo pone el layout raíz. */
+/** Hands the active language's copy to every component. The root layout sets the document `lang`. */
 export function LangProvider({ content, children }: { content: Content; children: ReactNode }) {
   return <Ctx.Provider value={content}>{children}</Ctx.Provider>;
 }
 
 export function useContent(): Content {
   const c = useContext(Ctx);
-  if (!c) throw new Error("useContent fuera de LangProvider");
+  if (!c) throw new Error("useContent outside LangProvider");
   return c;
 }

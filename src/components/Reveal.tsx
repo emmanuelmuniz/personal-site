@@ -12,10 +12,10 @@ type Props = {
 };
 
 /**
- * Contenedor que revela al scrollear:
- *  - [data-reveal]  → sube y aparece, en cascada
- *  - [data-split]   → el texto entra línea por línea con máscara
- * Respeta prefers-reduced-motion: en ese caso todo queda visible sin animar.
+ * Container that reveals on scroll:
+ *  - [data-reveal]  rises and fades in, staggered
+ *  - [data-split]   text enters line by line behind a mask
+ * With prefers-reduced-motion everything stays visible and still.
  */
 export function Reveal({ children, className, as: Tag = "div", ...rest }: Props) {
   const ref = useRef<HTMLElement>(null);

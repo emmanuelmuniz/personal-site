@@ -4,7 +4,7 @@ export type Experience = {
   company: string;
   role: string;
   start: string;
-  /** Año de fin, o `null` si sigue vigente. */
+  /** End year, or `null` while ongoing. */
   end: string | null;
   mode?: string;
   summary: string;
@@ -15,33 +15,43 @@ export type Experience = {
 export type Education = {
   institution: string;
   degree: string;
-  location: string;
   start: string;
   end: string;
 };
 
-/** Todo el texto de un idioma. Las dos versiones comparten esta forma. */
+export type Project = {
+  name: string;
+  url: string;
+  repo?: string;
+  year: string;
+  kind: string;
+  summary: string;
+  stack: string[];
+  status: string;
+  image: { src: string; alt: string; width: number; height: number };
+};
+
+/** Every visitor-facing string for one language. Both languages share this shape. */
 export type Content = {
   lang: Lang;
-  /** Etiqueta del toggle para pasar al otro idioma. */
+  /** The toggle's target language. */
   otherLang: { lang: Lang; label: string; href: string; aria: string };
   meta: { title: string; description: string; ogLocale: string };
   role: string;
   heroLine: string;
-  tagline: string;
-  intro: string[];
   nav: { href: string; label: string }[];
-  sections: { about: string; experience: string; education: string; contact: string };
-  /** Mención breve de la herramienta abierta, al final de "Sobre mí". */
-  aside: { label: string; name: string; text: string; href: string };
-  experienceIntro: string;
+  menu: { open: string; close: string; getInTouch: string; pages: string; featured: string; elsewhere: string };
+  sections: { work: string; experience: string; about: string; contact: string; education: string; now: string };
+  projects: Project[];
+  projectLabels: { year: string; kind: string; stack: string; status: string; visit: string; source: string };
   experience: Experience[];
   present: string;
+  aboutLead: string;
+  intro: string[];
   education: Education;
-  now: { title: string; items: string[] };
-  contactHeadline: string;
+  now: string[];
+  contact: { headline: string; text: string; services: string; servicesLink: string; backToTop: string };
   copy: { idle: string; done: string };
-  theme: { label: string; dark: string; light: string; toLight: string; toDark: string };
-  localTimeAria: string;
-  timeLocale: string;
+  details: { open: string; close: string };
+  portraitAlt: string;
 };

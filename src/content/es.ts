@@ -1,36 +1,58 @@
-import { llmCosts, shared } from "./shared";
+import { images, shared } from "./shared";
 import type { Content } from "./types";
 
 export const es: Content = {
   lang: "es",
-  otherLang: { lang: "en", label: "EN", href: "/", aria: "Switch to English" },
+  otherLang: { lang: "en", label: "EN", href: "/", aria: "View in English" },
   meta: {
-    title: `${shared.name} · Full Stack Developer`,
+    title: `${shared.name} · Product Engineer`,
     description:
-      "Full Stack Developer en Mendoza, Argentina. Seis años de desarrollo de software; modelos de lenguaje integrados en sistemas de producción.",
+      "Product Engineer. Construyo productos completos, desde la primera idea hasta producción, con modelos de lenguaje integrados.",
     ogLocale: "es_AR",
   },
-  role: "Full Stack Developer",
-  heroLine: "Integro modelos de lenguaje en sistemas de producción.",
-  tagline:
-    "Seis años de desarrollo de software: backends en Java y Node.js, interfaces en React y Next.js, infraestructura en AWS y GCP. En los últimos dos, aplicación de LLMs a productos en uso: agentes de voz, clasificación de documentos y evaluación de modelos.",
-  intro: [
-    "Licenciado en Informática y Desarrollo de Software por la Universidad del Aconcagua. Trabajé en consultoras, en una empresa de telecomunicaciones, en una empresa de producto y en proyectos independientes, con equipos de distinto tamaño y madurez técnica. Esa trayectoria cubre el ciclo completo de un sistema: diseño de APIs, modelado de datos, interfaz, despliegue y operación.",
-    "Mi foco actual es la integración de modelos de lenguaje en software de producción: orquestación de agentes, pipelines de clasificación y extracción, y evaluación sistemática de modelos. Aplico a estos componentes los mismos criterios que a cualquier otro: deben ser medibles, seguros y mantenibles.",
-  ],
+  role: "Product Engineer",
+  heroLine: "Convierto ideas en productos de software que funcionan en producción, con IA donde realmente suma.",
   nav: [
+    { href: "#work", label: "Trabajos" },
     { href: "#about", label: "Sobre mí" },
     { href: "#experience", label: "Experiencia" },
     { href: "#contact", label: "Contacto" },
   ],
-  sections: { about: "Sobre mí", experience: "Experiencia", education: "Formación", contact: "Contacto" },
-  aside: {
-    label: "Herramienta abierta",
-    name: llmCosts.name,
-    text: "Calcula lo que cuesta un prompt por llamada, por día y por mes según el modelo. Corre en el navegador, sin claves.",
-    href: llmCosts.url,
+  menu: { open: "Menú", close: "Cerrar", getInTouch: "Contacto", pages: "Secciones", featured: "Trabajos", elsewhere: "En otros sitios" },
+  sections: {
+    work: "Trabajos",
+    experience: "Experiencia",
+    about: "Sobre mí",
+    contact: "Contacto",
+    education: "Educación",
+    now: "Actualmente",
   },
-  experienceIntro: "Consultoría, telecomunicaciones, producto y proyectos independientes. Seis años, del más reciente al más antiguo.",
+  projects: [
+    {
+      name: "emuniz.com",
+      url: "https://emuniz.com",
+      year: "2026",
+      kind: "Sitio de servicios",
+      summary:
+        "Mi sitio de servicios para negocios: software a medida, automatizaciones e IA. Lo diseñé y desarrollé de punta a punta, con una portada en 3D y tres sitios de ejemplo que se abren con una transición desde su tarjeta.",
+      stack: ["Next.js", "Three.js", "GSAP", "Vercel"],
+      status: "Publicado",
+      image: { ...images.emuniz, alt: "Portada de emuniz.com: software, automatizaciones e IA para negocios" },
+    },
+    {
+      name: "LLM Costs",
+      url: "https://llm-costs-app.vercel.app",
+      repo: "https://github.com/emmanuelmuniz/llm-costs",
+      year: "2026",
+      kind: "Herramienta de código abierto",
+      summary:
+        "Calcula lo que cuesta un prompt por llamada, por día y por mes según el modelo y el proveedor. Corre en el navegador, sin claves.",
+      stack: ["React", "TypeScript", "Vite", "Tailwind"],
+      status: "Publicado",
+      image: { ...images.llmCosts, alt: "LLM Costs: configuración del prompt a la izquierda y costo por modelo a la derecha" },
+    },
+  ],
+  projectLabels: { year: "Año", kind: "Tipo", stack: "Tecnologías", status: "Estado", visit: "Ver sitio", source: "Código" },
   experience: [
     {
       company: "micro1",
@@ -56,10 +78,11 @@ export const es: Content = {
       start: "2025",
       end: "2026",
       mode: "Remoto",
-      summary: "Equipo de producto. Servicios backend en Java y Spring Boot; herramientas internas en Next.js.",
+      summary: "Equipo de producto. Trabajé sobre toda la plataforma, desde los servicios backend hasta las herramientas internas, el modelo de datos y los despliegues.",
       highlights: [
-        "Integración de Gemini en producción: asistentes conversacionales, clasificación automática de documentos y generación de instrucciones para formularios impositivos, sobre servicios Java con Spring Boot.",
-        "Herramientas internas en Next.js y React, con MySQL y despliegues en AWS.",
+        "Servicios backend en Java y Spring Boot, y herramientas internas en Next.js y React.",
+        "Modelo de datos en MySQL y despliegues en AWS.",
+        "Gemini dentro del producto: asistentes conversacionales, clasificación de documentos e instrucciones para formularios impositivos.",
       ],
       stack: ["Java", "Spring Boot", "Next.js", "MySQL", "AWS"],
     },
@@ -91,8 +114,8 @@ export const es: Content = {
       start: "2021",
       end: "2023",
       mode: "Remoto",
-      summary: "APIs basadas en microservicios en Java, bases de datos no relacionales, pruebas unitarias con JUnit y Mockito, y servicios de Google Cloud.",
-      stack: ["Java", "Microservicios", "GCP", "JUnit"],
+      summary: "Desarrollo backend en equipos de proyecto para clientes: APIs en Java organizadas en microservicios, integradas con Google Cloud para la mensajería entre servicios y las tareas programadas.",
+      stack: ["Java", "Microservicios", "Google Cloud"],
     },
     {
       company: "Fixxin Consultoría & Soluciones",
@@ -105,24 +128,31 @@ export const es: Content = {
     },
   ],
   present: "hoy",
+  aboutLead:
+    "Ingeniería de producto de punta a punta: desde definir qué construir hasta operarlo en producción.",
+  intro: [
+    "Licenciado en Informática y Desarrollo de Software por la Universidad del Aconcagua. Trabajé en consultoras, en una empresa de telecomunicaciones, en una empresa de producto y en proyectos independientes, con equipos de distinto tamaño y madurez técnica. Esa trayectoria cubre el ciclo completo de un sistema: diseño de APIs, modelado de datos, interfaz, despliegue y operación.",
+    "Mi foco actual es la integración de modelos de lenguaje en software de producción: orquestación de agentes, pipelines de clasificación y extracción, y evaluación sistemática de modelos. Aplico a estos componentes los mismos criterios que a cualquier otro: deben ser medibles, seguros y mantenibles.",
+  ],
   education: {
     institution: "Universidad del Aconcagua",
     degree: "Licenciatura en Informática y Desarrollo de Software",
-    location: "Mendoza, Argentina",
     start: "2019",
     end: "2024",
   },
-  now: {
-    title: "Actualmente",
-    items: [
-      "Evaluación y entrenamiento de modelos de IA, como contratista.",
-      "Diseño de sistemas con LLMs en producción: agentes, evaluación y control de costos.",
-      "Abierto a propuestas en equipos de producto.",
-    ],
+  now: [
+    "Evaluación y entrenamiento de modelos de IA, como contratista.",
+    "Diseño de sistemas con LLMs en producción: agentes, evaluación y control de costos.",
+    "Abierto a propuestas en equipos de producto.",
+  ],
+  contact: {
+    headline: "Conversemos",
+    text: "Para un puesto en un equipo de producto, un proyecto o lo que necesites, escribime o buscame en LinkedIn.",
+    services: "¿Necesitás software para tu negocio? Los servicios y la forma de trabajo están en",
+    servicesLink: "emuniz.com",
+    backToTop: "Volver arriba",
   },
-  contactHeadline: "Conversemos.",
-  copy: { idle: "Copiar", done: "Copiado ✓" },
-  theme: { label: "Tema", dark: "Oscuro", light: "Claro", toLight: "Cambiar a tema claro", toDark: "Cambiar a tema oscuro" },
-  localTimeAria: "Hora local",
-  timeLocale: "es-AR",
+  copy: { idle: "Copiar", done: "Copiado" },
+  details: { open: "Ver detalle", close: "Ocultar detalle" },
+  portraitAlt: "Retrato de Emmanuel Muñiz",
 };
