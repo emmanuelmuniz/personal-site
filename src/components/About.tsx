@@ -21,9 +21,11 @@ export function About() {
               <Image
                 src={shared.photo.src}
                 alt={c.portraitAlt}
-                width={600}
-                height={750}
-                sizes="(min-width: 768px) 15rem, 7.5rem"
+                width={800}
+                height={800}
+                quality={90}
+                // The square photo covers a 4:5 frame, so it is drawn as wide as the frame is tall.
+                sizes="(min-width: 768px) 19rem, 9.5rem"
                 style={{ objectPosition: "50% 18%" }}
               />
             </div>
