@@ -16,7 +16,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
               {l.toUpperCase()}
             </span>
           ) : (
-            <a href={otherLang.href} hrefLang={otherLang.lang} aria-label={otherLang.aria} className="px-1 py-2 opacity-60 transition-opacity hover:opacity-100">
+            <a href={otherLang.href} hrefLang={otherLang.lang} data-track="lang_switch" data-track-label={otherLang.lang} aria-label={otherLang.aria} className="px-1 py-2 opacity-60 transition-opacity hover:opacity-100">
               {l.toUpperCase()}
             </a>
           )}

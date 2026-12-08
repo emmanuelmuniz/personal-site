@@ -31,7 +31,7 @@ export function CopyEmail({ email, labels }: Props) {
       <a href={`mailto:${email}`} className="link break-all text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-[-0.01em]">
         {email}
       </a>
-      <button type="button" onClick={copy} aria-live="polite" className="pill cursor-pointer bg-white text-navy hover:bg-accent-soft">
+      <button type="button" onClick={copy} data-track="email_copy" aria-live="polite" className="pill cursor-pointer bg-white text-navy hover:bg-accent-soft">
         {copied ? labels.done : labels.idle}
       </button>
     </div>

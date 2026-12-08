@@ -2,6 +2,7 @@ import { Funnel_Display, Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import type { Lang } from "@/content";
 import { themeScript } from "@/lib/theme-script";
+import { StatsTracker } from "./StatsTracker";
 
 const text = Hanken_Grotesk({
   variable: "--font-text",
@@ -31,6 +32,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: ReactNode 
       <body className="min-h-full">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {children}
+        {/* Own statistics, shown at emuniz.com/stats (lib/stats/track.ts). */}
+        <StatsTracker />
       </body>
     </html>
   );
